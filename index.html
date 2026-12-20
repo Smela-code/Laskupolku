@@ -461,6 +461,10 @@ button.trow{cursor:pointer;touch-action:manipulation}button.trow:active{transfor
 .opt svg{height:54px}.opt small{font-size:.68rem;font-weight:700;line-height:1.1}.opt.sel{outline:4px solid var(--sun,#f3c24f);outline-offset:2px}.opt.drag{opacity:.35}
 .eqbook{align-self:stretch;margin:10px 0;padding:8px 14px;background:repeating-linear-gradient(var(--paper) 0 31px,color-mix(in srgb,var(--blue) 18%,var(--paper)) 31px 32px);border:2px solid var(--line);border-radius:10px;font:700 1.1rem var(--display);color:var(--ink)}.eqbook p{margin:0;line-height:32px}
 .eqop{margin-left:14px;color:var(--soft);font-weight:600}
+.ldwrap{text-align:center}.lidsvg{width:100%;max-width:560px;height:auto;overflow:visible}
+.ldlab{font:800 13px var(--display);fill:var(--soft);letter-spacing:.04em;text-transform:uppercase}
+.lidsvg .lmk{display:none}.lidsvg .lmk circle{fill:#fff;stroke-width:2.5}.lidsvg .lmk path{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.lidsvg.shc .lmk.c,.lidsvg.shl .lmk.l{display:inline}.lmk.y circle{stroke:var(--good)}.lmk.y .ok{stroke:var(--good)}.lmk.y .no{display:none}.lmk.n circle{stroke:var(--bad)}.lmk.n .no{stroke:var(--bad)}.lmk.n .ok{display:none}
 .msw{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;margin:6px 0}
 .mstray{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;min-height:58px;padding:8px 10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;width:100%;max-width:460px;box-sizing:border-box}
 .mslog{align-self:stretch;padding:6px 14px;background:var(--paper);border:2px solid var(--line);border-radius:10px;font:700 1.1rem var(--display);color:var(--ink)}.mslog p{margin:2px 0}
@@ -789,7 +793,7 @@ footer p{margin:0 0 6px}
 <div class="wrap">
   <header>
     <div>
-      <h1>Laskupolku <span class="opsrow" aria-hidden="true"><span class="o1"><svg viewBox="0 0 10 10"><path d="M5 2v6M2 5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="o2"><svg viewBox="0 0 10 10"><path d="M2 5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="o3"><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="1.2" fill="currentColor"/></svg></span><span class="o4"><svg viewBox="0 0 10 10"><circle cx="5" cy="3" r="1.1" fill="currentColor"/><circle cx="5" cy="7" r="1.1" fill="currentColor"/></svg></span></span><span class="ver" id="appVer" title="Versio">v2.37</span></h1>
+      <h1>Laskupolku <span class="opsrow" aria-hidden="true"><span class="o1"><svg viewBox="0 0 10 10"><path d="M5 2v6M2 5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="o2"><svg viewBox="0 0 10 10"><path d="M2 5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="o3"><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="1.2" fill="currentColor"/></svg></span><span class="o4"><svg viewBox="0 0 10 10"><circle cx="5" cy="3" r="1.1" fill="currentColor"/><circle cx="5" cy="7" r="1.1" fill="currentColor"/></svg></span></span><span class="ver" id="appVer" title="Versio">v2.38</span></h1>
       <p class="sub">Matematiikkaa monipuolisesti ala‑asteikäisille</p>
     </div>
     <div class="hright">
@@ -5176,6 +5180,71 @@ function msEval(){const X=P.ms,v=msVal(),placed=X.loc.filter(l=>l>=0).length;
   return{ok:aok&&sok}}
 Object.assign(TR,{'Jaa rahat tasan':SVT('Share money equally',"Dela pengar lika"),'Samanlaiset osuudet':SVT('Identical shares',"Likadana delar"),'Eri rahoista':SVT('Different coins and notes',"Olika mynt och sedlar"),'Kolmelle eri rahoista':SVT('Three shares, different money',"Tre delar, olika pengar")});
 
+/* ---------- astiat ja kannet: kaikki / ainakin yksi / ei yksikään molempiin suuntiin ---------- */
+const LDW=[40,60,84];
+function ldName(it,isLid,form){const sz=it.z,sh=it.s;
+  if(!EN){const A=['pieni','keskikokoinen','iso'],AA=['pienelle','keskikokoiselle','isolle'],B=['pyöreä','neliskanttinen'],BA=['pyöreälle','neliskanttiselle'];
+    return form==='all'?`${AA[sz]} ${BA[sh]} ${isLid?'kannelle':'astialle'}`:`${A[sz]} ${B[sh]} ${isLid?'kansi':'astia'}`}
+  if(ENG)return `the ${['small','medium-sized','large'][sz]} ${['round','square'][sh]} ${isLid?'lid':'container'}`;
+  return `${isLid?'det':'den'} ${['lilla','mellanstora','stora'][sz]} ${['runda','fyrkantiga'][sh]} ${isLid?'locket':'burken'}`}
+function ldSVG(cs,ls){const pad=14,gap=16;let x=pad,maxH=0;const parts=[],mk=[];
+  const jar=(it,x0,i)=>{const w=LDW[it.z],h=Math.round(w*it.h),ry=w*.22,dx=w*.32,base=172;let g='';const y0=base-h;
+    if(it.s===0){const cx=x0+w/2;g=`<path d="M${x0} ${y0}v${h}a${w/2} ${ry} 0 0 0 ${w} 0v${-h}" fill="#d7ebf7" stroke="#3b6f93" stroke-width="2.4"/><ellipse cx="${cx}" cy="${y0}" rx="${w/2}" ry="${ry}" fill="#eaf5fb" stroke="#3b6f93" stroke-width="2.4"/><ellipse cx="${cx}" cy="${y0+1}" rx="${w/2-5}" ry="${ry-3.2}" fill="#9fc6df"/>`;parts.push(g);mk.push([cx,y0-ry-16,'c',i]);return w}
+    g=`<path d="M${x0} ${y0}h${w}v${h}h${-w}z" fill="#d7ebf7" stroke="#3b6f93" stroke-width="2.4" stroke-linejoin="round"/><path d="M${x0+w} ${y0}l${dx} ${-dx*.62}v${h}l${-dx} ${dx*.62}z" fill="#bcdcef" stroke="#3b6f93" stroke-width="2.4" stroke-linejoin="round"/><path d="M${x0} ${y0}l${dx} ${-dx*.62}h${w}l${-dx} ${dx*.62}z" fill="#eaf5fb" stroke="#3b6f93" stroke-width="2.4" stroke-linejoin="round"/><path d="M${x0+5} ${y0-2}l${dx-5} ${-(dx-5)*.62}h${w-10}l${-(dx-5)} ${(dx-5)*.62}z" fill="#9fc6df"/>`;
+    parts.push(g);mk.push([x0+(w+dx)/2,y0-dx*.62-16,'c',i]);return w+dx};
+  const lid=(it,x0,i)=>{const w=LDW[it.z]+6,ry=(w-6)*.22,dx=(w-6)*.32,t=9,base=266,y0=base-t;let g;
+    if(it.s===0){const cx=x0+w/2;g=`<path d="M${x0} ${y0}v${t}a${w/2} ${ry} 0 0 0 ${w} 0v${-t}" fill="#e7774c" stroke="#9c4320" stroke-width="2.4"/><ellipse cx="${cx}" cy="${y0}" rx="${w/2}" ry="${ry}" fill="#f39a6f" stroke="#9c4320" stroke-width="2.4"/><rect x="${cx-7}" y="${y0-8}" width="14" height="8" rx="3" fill="#e7774c" stroke="#9c4320" stroke-width="2"/>`;mk.push([cx,y0-ry-18,'l',i]);parts.push(g);return w}
+    g=`<path d="M${x0} ${y0}h${w}v${t}h${-w}z" fill="#e7774c" stroke="#9c4320" stroke-width="2.4" stroke-linejoin="round"/><path d="M${x0+w} ${y0}l${dx} ${-dx*.62}v${t}l${-dx} ${dx*.62}z" fill="#d0653e" stroke="#9c4320" stroke-width="2.4" stroke-linejoin="round"/><path d="M${x0} ${y0}l${dx} ${-dx*.62}h${w}l${-dx} ${dx*.62}z" fill="#f39a6f" stroke="#9c4320" stroke-width="2.4" stroke-linejoin="round"/><rect x="${x0+(w+dx)/2-7}" y="${y0-dx*.31-8}" width="14" height="8" rx="3" fill="#e7774c" stroke="#9c4320" stroke-width="2"/>`;
+    parts.push(g);mk.push([x0+(w+dx)/2,y0-dx*.62-18,'l',i]);return w+dx};
+  cs.forEach((it,i)=>{x+=jar(it,x,i)+gap});
+  const W1=x;x=pad;ls.forEach((it,i)=>{x+=lid(it,x,i)+gap});const W=Math.max(W1,x)-gap+pad;
+  const M=mk.map(([cx,cy,k,i])=>`<g class="lmk ${k}" data-k="${k}${i}" transform="translate(${cx} ${cy})"><circle r="11"/><path class="ok" d="M-5 0l3.5 4 6.5-8"/><path class="no" d="M-4.5-4.5l9 9M4.5-4.5l-9 9"/></g>`).join('');
+  const lab=(y,t)=>`<text x="${pad}" y="${y}" class="ldlab">${t}</text>`;
+  return `<svg class="lidsvg" viewBox="0 0 ${W} 284" role="img" aria-label="${E('Astiat ja kannet',SVT('Containers and lids',"Burkar och lock"))}">${lab(18,E('Astiat',SVT('Containers',"Burkar")))}<path d="M4 175H${W-4}" stroke="#b9a98f" stroke-width="5" stroke-linecap="round"/>${lab(206,E('Kannet',SVT('Lids',"Lock")))}${parts.join('')}${M}</svg>`}
+function ldGen(g){return L=>{let nC,nL;
+  const TY=[];for(let s=0;s<2;s++)for(let z=0;z<3;z++)TY.push({s,z});const key=t=>t.s*3+t.z;
+  const kinds=L===1?['ALL_C','SOME_C']:L===2?['ALL_C','SOME_C','NONE_C','ALL_L','SOME_L','NONE_L']:['ALL_C','SOME_C','NONE_C','ALL_L','SOME_L','NONE_L','NALL_C','NALL_L'];
+  const T=pick(kinds),want=Math.random()<.5;let cs,ls,res;
+  for(let t=0;t<4000;t++){nC=L===1?3:L===2?R(3,4):R(3,5);nL=L===1?3:L===2?R(3,4):R(3,5);cs=shuffle(TY.slice()).slice(0,nC);
+    const pMatch=T.startsWith('NONE')?(want?0:.3):T.startsWith('SOME')?(want?.35:0):.6;
+    const fromC=shuffle(cs.slice()),others=shuffle(TY.filter(x=>!cs.some(c=>key(c)===key(x))));ls=[];
+    for(let i=0;i<nL;i++){const useC=Math.random()<pMatch&&fromC.length;const src=useC?fromC:others.length?others:fromC;if(!src.length)break;ls.push(src.shift())}
+    if(ls.length<nL)continue;
+    const fitC=cs.map(c=>ls.some(l=>key(l)===key(c))),fitL=ls.map(l=>cs.some(c=>key(c)===key(l)));
+    const v={ALL_C:fitC.every(Boolean),SOME_C:fitC.some(Boolean),NONE_C:!fitC.some(Boolean),NALL_C:!fitC.every(Boolean),ALL_L:fitL.every(Boolean),SOME_L:fitL.some(Boolean),NONE_L:!fitL.some(Boolean),NALL_L:!fitL.every(Boolean)};
+    if(v[T]!==want)continue;
+    if(L>1&&T.match(/ALL/)&&Math.random()<.7&&v.ALL_C===v.ALL_L)continue;
+    res={fitC,fitL,v};break}
+  cs=cs.map(c=>({...c,h:.75+Math.random()*.45}));ls=ls.map(l=>({...l}));
+  const isL=T.endsWith('_L'),its=isL?ls:cs,fit=isL?res.fitL:res.fitC,q=T.split('_')[0];
+  const yes=its.filter((_,i)=>fit[i]),no=its.filter((_,i)=>!fit[i]);
+  const cap=x=>x[0].toUpperCase()+x.slice(1);
+  const ST={ALL_C:['Jokaiselle astialle löytyy sopiva kansi.','There is a lid that fits every container.','Varje burk har ett lock som passar.'],
+    SOME_C:['Ainakin yhdelle astialle löytyy sopiva kansi.','At least one container has a lid that fits.','Minst en burk har ett lock som passar.'],
+    NONE_C:['Millekään astialle ei löydy sopivaa kantta.','No container has a lid that fits.','Ingen burk har ett lock som passar.'],
+    NALL_C:['Ainakin yhdelle astialle ei löydy sopivaa kantta.','At least one container has no lid that fits.','Minst en burk har inget lock som passar.'],
+    ALL_L:['Jokaiselle kannelle löytyy sopiva astia.','Every lid fits one of the containers.','Varje lock passar på någon burk.'],
+    SOME_L:['Ainakin yhdelle kannelle löytyy sopiva astia.','At least one lid fits one of the containers.','Minst ett lock passar på någon burk.'],
+    NONE_L:['Millekään kannelle ei löydy sopivaa astiaa.','No lid fits any of the containers.','Inget lock passar på någon burk.'],
+    NALL_L:['Ainakin yhdelle kannelle ei löydy sopivaa astiaa.','At least one lid does not fit any container.','Minst ett lock passar inte på någon burk.']}[T];
+  const stmt=E(ST[0],SVT(ST[1],ST[2]));
+  const has=it=>isL?E(`${cap(ldName(it,1,'all'))} löytyy sopiva astia.`,SVT(`${cap(ldName(it,1))} fits a container.`,`${cap(ldName(it,1))} passar på en burk.`)):E(`${cap(ldName(it,0,'all'))} löytyy sopiva kansi.`,SVT(`${cap(ldName(it,0))} has a lid that fits.`,`${cap(ldName(it,0))} har ett lock som passar.`));
+  const hasnt=it=>isL?E(`${cap(ldName(it,1,'all'))} ei löydy sopivaa astiaa.`,SVT(`${cap(ldName(it,1))} does not fit any container.`,`${cap(ldName(it,1))} passar inte på någon burk.`)):E(`${cap(ldName(it,0,'all'))} ei löydy sopivaa kantta.`,SVT(`${cap(ldName(it,0))} has no lid that fits.`,`${cap(ldName(it,0))} har inget lock som passar.`));
+  const allYes=isL?E('Jokaiselle kannelle löytyy samanmuotoinen ja samankokoinen astia.',SVT('Every lid has a container of the same shape and size.',"Varje lock har en burk med samma form och storlek.")):E('Jokaiselle astialle löytyy samanmuotoinen ja samankokoinen kansi.',SVT('Every container has a lid of the same shape and size.',"Varje burk har ett lock med samma form och storlek."));
+  const allNo=isL?E('Yhdellekään kannelle ei löydy sopivaa astiaa.',SVT('Not a single lid fits any container.',"Inte ett enda lock passar på någon burk.")):E('Yhdellekään astialle ei löydy sopivaa kantta.',SVT('Not a single container has a lid that fits.',"Inte en enda burk har ett lock som passar."));
+  const why=q==='ALL'?(want?allYes:hasnt(pick(no))):q==='NALL'?(want?hasnt(pick(no)):allYes):q==='SOME'?(want?has(pick(yes)):allNo):(want?allNo:has(pick(yes)));
+  const svg=ldSVG(cs,ls),sel=isL?'shl':'shc';
+  const marks=()=>{const s=document.querySelector('.lidsvg');if(!s)return;s.classList.add(sel);s.querySelectorAll('.lmk').forEach(m=>{const k=m.dataset.k,i=+k.slice(1),f=k[0]==='l'?res.fitL[i]:res.fitC[i];m.classList.add(f?'y':'n')})};
+  const HQ={ALL:E('"Jokaiselle"-väite ei ole totta, jos yhdellekin puuttuu pari. Tarkista jokainen.',SVT('An "every" statement is not true if even one is missing a match. Check each one.',"Ett \"varje\"-påstående är inte sant om ens en saknar en match. Kontrollera alla.")),
+    SOME:E('"Ainakin yksi" -väite on totta, jos löydät yhdenkin parin.',SVT('An "at least one" statement is true if you find even one match.',"Ett \"minst en\"-påstående är sant om du hittar ens ett par.")),
+    NONE:E('"Ei mikään" -väite ei ole totta, jos löydät yhdenkin parin.',SVT('A "no" statement is not true if you find even one match.',"Ett \"ingen\"-påstående är inte sant om du hittar ens ett par.")),
+    NALL:E('Väite on totta, jos löydät yhdenkin, jolta pari puuttuu.',SVT('The statement is true if you find even one without a match.',"Påståendet är sant om du hittar ens en utan par."))}[q];
+  return{kind:'choice',yn:1,choices:[['1',E('Totta',SVT('True',"Sant"))],['0',E('Ei totta',SVT('Not true',"Inte sant"))]],ans:want?'1':'0',answerText:'',
+    visual:`<div class="ldwrap">${svg}</div>`,
+    text:`<span class="bg" style="font:800 1.2rem var(--display)">${stmt}</span>`,ttsSay:stmt,
+    hint:`<p>${E('Kansi sopii astiaan, kun ne ovat samanmuotoiset ja samankokoiset. Väri ja astian korkeus eivät haittaa.',SVT('A lid fits a container when they have the same shape and the same size. Colour and height do not matter.',"Ett lock passar på en burk när de har samma form och samma storlek. Färg och höjd spelar ingen roll."))}</p><p>${isL?E('Tämä väite kertoo kansista: katso jokaista kantta ja etsi sille astia.',SVT('This statement is about the lids: look at each lid and find a container for it.',"Det här påståendet handlar om locken: titta på varje lock och leta efter en burk.")):E('Tämä väite kertoo astioista: katso jokaista astiaa ja etsi sille kansi.',SVT('This statement is about the containers: look at each container and find a lid for it.',"Det här påståendet handlar om burkarna: titta på varje burk och leta efter ett lock."))}</p><p>${HQ}</p>`,
+    onOk:marks,onFail:marks,explain:`<p><b>${why}</b></p><p>${isL?E('Kuvassa ✓ = kannelle löytyy astia, ✕ = ei löydy.',SVT('In the picture ✓ = the lid fits a container, ✕ = it does not.',"I bilden ✓ = locket passar på en burk, ✕ = det gör det inte.")):E('Kuvassa ✓ = astialle löytyy kansi, ✕ = ei löydy.',SVT('In the picture ✓ = the container has a lid that fits, ✕ = it does not.',"I bilden ✓ = burken har ett lock som passar, ✕ = den har inget."))}</p>`,showOk:1}}}
+
 /* ---------- tila ---------- */
 /* ---------- avatarit ---------- */
 const AVS=(()=>{
@@ -5550,6 +5619,7 @@ const NAV=[
     {id:'kj',n:'Kuviojonot',types:[{id:'kj',n:'Mikä kuva tulee seuraavaksi?',f:allG(src('c-kuviot','cmp'))}]},
     {id:'logi',n:'Logiikka',types:[
       {id:'tosi',n:'Totta vai ei?',f:g=>({oid:'tosi',levels:g<=2?[['Onko kuvassa?'],['Ei ole kuvassa'],['Ja vai tai?']]:g<=4?[['Kaikki ja ainakin yksi'],['Yksikään ei ja vastaesimerkit'],['Aina, joskus vai ei koskaan?']]:[['Kaikki, ainakin yksi, ei yksikään'],['Jos…, niin… ja aina vai joskus'],['Yhdistetyt väitteet']],gen:L=>g<=2||(g>=5&&L===3)||Math.random()<.5?tosiGen(g)(L):vastaGen(g)(L)})},
+      {id:'kannet',n:'Astiat ja kannet',f:g=>({oid:'kannet',levels:[['Kaikki ja ainakin yksi'],['Astioista ja kansista'],['Kaikki väitteet']],gen:L=>ldGen(g)(L)})},
       {id:'paat',n:'Päätelmät',f:g=>g>=4?{oid:'paat',levels:[['Kaikki ja nimi'],['Ketjupäätelmät'],['Jotkin ja ei voi tietää']],gen:L=>deduGen(g)(L)}:null},
       {id:'kortit',n:'Jos–niin-kortit',f:g=>g>=5?{oid:'kortit',levels:[['Arkiset säännöt'],['Luvut ja värit'],['Säännöt eri sanoin']],gen:L=>korttiGen(g)(L)}:null}]},
     {id:'jou',n:'Joukot',types:[{id:'venn',n:'Lajittele Venn-diagrammiin',f:g=>({oid:'venn',levels:[['Eläimet'],[g<=2?'Luvut 1–20':g===3?'Kertotaulut':'Jaollisuus'],[g===6?'Kolme joukkoa':'Haastavammat joukot']],gen:L=>vennGen(g)(L)})}]},
@@ -5564,6 +5634,7 @@ function navPick(g,tid,sid,yid){const tops=navTops(g),top=tops.find(t=>t.id===ti
   const subs=navSubs(g,top),sub=subs.find(s=>s.id===sid)||subs[0];
   const types=navTypes(g,sub),type=types.find(t=>t.id===yid)||types[0];
   return{top,sub,type,tops,subs,types,inst:type.f(g),key:`${g}|${type.pk||top.id+'|'+sub.id+'|'+type.id}`}}
+Object.assign(TR,{'Astiat ja kannet':SVT('Containers and lids','Burkar och lock'),'Kaikki ja ainakin yksi':SVT('Every and at least one','Varje och minst en'),'Astioista ja kansista':SVT('About containers and lids','Om burkar och lock'),'Kaikki väitteet':SVT('All statements','Alla påståenden')});
 Object.assign(TR,{'Sanalliset yhtälöt':SVT('Equation word problems','Ekvationer i textuppgifter'),'x annettu':SVT('x given','x givet'),'Kertaa-suhteet':SVT('Times as much','Gånger så mycket'),'Kolme henkilöä':SVT('Three people','Tre personer'),'Eläinrivi':SVT('Animal line-up','Djurraden'),'Järjestyspulma':SVT('Order puzzle','Ordningsgåta'),'Järjestys\u00adpulma':SVT('Order puzzle','Ordnings\u00adgåta'),'Päättele järjestys':SVT('Work out the order','Lista ut ordningen'),'Selvät vihjeet':SVT('Clear clues','Tydliga ledtrådar'),'Enemmän eläimiä':SVT('More animals','Fler djur'),'Kieltävät vihjeet':SVT('Clues with not','Ledtrådar med inte'),'Summaruudukko':SVT('Sum grid','Summarutnät'),'Summa\u00adruudukko':SVT('Sum grid','Summa\u00adrutnät'),'Raahaa luvut':SVT('Drag the numbers','Dra talen'),'Kolme puuttuu':SVT('Three missing','Tre fattas'),'Viisi puuttuu':SVT('Five missing','Fem fattas'),'Isompi ruudukko':SVT('Bigger grid','Större rutnät'),'Kuusi puuttuu':SVT('Six missing','Sex fattas'),});
 Object.assign(TR,{'Mitat ja yksiköt':SVT('Measures and units',"Mått och enheter"),'Laskut':SVT('Calculations',"Uträkningar"),'Luvut ja jonot':SVT('Numbers and sequences',"Tal och följder"),'Mittaaminen':SVT('Measuring',"Mätning"),'Geometria':SVT('Geometry',"Geometri"),'Tilastot ja todennäköisyys':SVT('Statistics and probability',"Statistik och sannolikhet"),'Pulmat ja päättely':SVT('Puzzles and logic',"Gåtor och logik"),
   'Yhteenlasku':'Addition','Vähennyslasku':SVT('Subtraction',"Subtraktion"),'Kertolasku':SVT('Multiplication',"Multiplikation"),'Jakolasku':'Division','Lämpötila':SVT('Temperature',"Temperatur"),'Raha':SVT('Money',"Pengar"),
