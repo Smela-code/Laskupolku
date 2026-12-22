@@ -793,7 +793,7 @@ footer p{margin:0 0 6px}
 <div class="wrap">
   <header>
     <div>
-      <h1>Laskupolku <span class="opsrow" aria-hidden="true"><span class="o1"><svg viewBox="0 0 10 10"><path d="M5 2v6M2 5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="o2"><svg viewBox="0 0 10 10"><path d="M2 5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="o3"><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="1.2" fill="currentColor"/></svg></span><span class="o4"><svg viewBox="0 0 10 10"><circle cx="5" cy="3" r="1.1" fill="currentColor"/><circle cx="5" cy="7" r="1.1" fill="currentColor"/></svg></span></span><span class="ver" id="appVer" title="Versio">v2.39</span></h1>
+      <h1>Laskupolku <span class="opsrow" aria-hidden="true"><span class="o1"><svg viewBox="0 0 10 10"><path d="M5 2v6M2 5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="o2"><svg viewBox="0 0 10 10"><path d="M2 5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="o3"><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="1.2" fill="currentColor"/></svg></span><span class="o4"><svg viewBox="0 0 10 10"><circle cx="5" cy="3" r="1.1" fill="currentColor"/><circle cx="5" cy="7" r="1.1" fill="currentColor"/></svg></span></span><span class="ver" id="appVer" title="Versio">v2.40</span></h1>
       <p class="sub">Matematiikkaa monipuolisesti ala‑asteikäisille</p>
     </div>
     <div class="hright">
@@ -5189,6 +5189,7 @@ function ldName(it,isLid,form){const sz=it.z,sh=it.s;
   return `${isLid?'det':'den'} ${['lilla','mellanstora','stora'][sz]} ${['runda','fyrkantiga'][sh]} ${isLid?'locket':'burken'}`}
 function ldSVG(cs,ls){const K=.34,pad=14,gap=18,f=n=>+n.toFixed(1),parts=[],mk=[];
 const tz=(x,y,w,d,ins=0)=>{const s=w*.08;return `M${f(x+ins)} ${f(y)}H${f(x+w-ins)}L${f(x+w-s-ins*.8)} ${f(y-d)}H${f(x+s+ins*.8)}Z`};
+  const OX=.36,OY=.26,pp=(x0,yt,w,u,v)=>`${f(x0+u*w+v*w*OX)} ${f(yt-v*w*OY)}`,quad=(x0,yt,w,a,b,c,d)=>`M${pp(x0,yt,w,...a)}L${pp(x0,yt,w,...b)}L${pp(x0,yt,w,...c)}L${pp(x0,yt,w,...d)}Z`;
   const ow=it=>LDW[it.z]+(it.s?0:0),cH=it=>Math.round(LDW[it.z]*it.h);
   const top1=Math.max(...cs.map(it=>cH(it)+LDW[it.z]*K))+34,B1=30+top1,B2=B1+56+28+Math.max(...ls.map(it=>(LDW[it.z]+4)*K+16)),H=B2+34;
   const shadow=(cx,y,w)=>`<ellipse cx="${f(cx)}" cy="${f(y)}" rx="${f(w/2+6)}" ry="${f(Math.min(7,Math.max(4,w*K/3)))}" fill="#5a4026" opacity=".2"/>`;
@@ -5199,22 +5200,26 @@ const tz=(x,y,w,d,ins=0)=>{const s=w*.08;return `M${f(x+ins)} ${f(y)}H${f(x+w-in
        +`<ellipse cx="${cx}" cy="${f(yt)}" rx="${irx}" ry="${f(iry)}" fill="url(#ldIn)"/>`
        +`<path d="M${cx-irx} ${f(yt)}A${irx} ${f(iry)} 0 0 1 ${cx+irx} ${f(yt)}" fill="none" stroke="#1f4e6e" stroke-opacity=".45" stroke-width="2.5"/>`
        +`<path d="M${f(x0+w*.2)} ${f(yt+ry+4)}V${f(yb-4)}" stroke="#fff" stroke-opacity=".7" stroke-width="${f(w*.07)}" stroke-linecap="round"/>`}
-    else{const d=w*K,i4=4,id=d-2*i4*K-2;
-      g+=`<rect x="${x0}" y="${f(yt)}" width="${w}" height="${h}" fill="url(#ldBox)" stroke="#2f6286" stroke-width="2.2"/>`
-       +`<path d="${tz(x0,yt,w,d)}" fill="#e9f5fc" stroke="#2f6286" stroke-width="2.2" stroke-linejoin="round"/>`
-       +`<path d="${tz(x0,yt-2.5,w,d-5,5)}" fill="url(#ldIn)"/>`
-       +`<path d="M${f(x0+w*.08+4)} ${f(yt-d+2.5)}H${f(x0+w-w*.08-4)}" stroke="#1f4e6e" stroke-opacity=".45" stroke-width="2.5"/>`
-       +`<path d="M${f(x0+w*.18)} ${f(yt+5)}V${f(yb-5)}" stroke="#fff" stroke-opacity=".7" stroke-width="${f(w*.07)}" stroke-linecap="round"/>`}
+    else{const ox=w*OX,oy=w*OY,e=5/w;g=shadow(cx+ox/2,yb-oy/3,w+ox);
+      g+=`<rect x="${x0}" y="${f(yt)}" width="${w}" height="${h}" fill="url(#ldBox)" stroke="#2f6286" stroke-width="2.2" stroke-linejoin="round"/>`
+       +`<path d="M${x0+w} ${f(yt)}l${f(ox)} ${f(-oy)}v${h}l${f(-ox)} ${f(oy)}z" fill="#a9cfe6" stroke="#2f6286" stroke-width="2.2" stroke-linejoin="round"/>`
+       +`<path d="${quad(x0,yt,w,[0,0],[1,0],[1,1],[0,1])}" fill="#e9f5fc" stroke="#2f6286" stroke-width="2.2" stroke-linejoin="round"/>`
+       +`<path d="${quad(x0,yt,w,[e,.16],[1-e,.16],[1-e,.84],[e,.84])}" fill="url(#ldIn)"/>`
+       +`<path d="M${pp(x0,yt,w,e,.16)}L${pp(x0,yt,w,e,.84)}L${pp(x0,yt,w,1-e,.84)}" fill="none" stroke="#1f4e6e" stroke-opacity=".45" stroke-width="2.5" stroke-linejoin="round"/>`
+       +`<path d="M${f(x0+w*.18)} ${f(yt+5)}V${f(yb-5)}" stroke="#fff" stroke-opacity=".7" stroke-width="${f(w*.07)}" stroke-linecap="round"/>`;
+      parts.push(g);mk.push([cx+ox/2,yt-oy-17,'c',i]);return w+ox}
     parts.push(g);mk.push([cx,yt-(it.s?w*K:w/2*K)-17,'c',i]);return w};
   const lid=(it,x0,i)=>{const w=LDW[it.z]+4,t=8,cx=x0+w/2,yb=it.s?B2-6:B2-3-w/2*K,yt=yb-t;let g=shadow(cx,yb,w);
     if(it.s===0){const ry=w/2*K,kw=Math.max(10,w*.22),kr=kw/2*K;
       g+=`<path d="M${x0} ${f(yt)}V${f(yb)}A${w/2} ${f(ry)} 0 0 0 ${x0+w} ${f(yb)}V${f(yt)}Z" fill="url(#ldLidS)" stroke="#953f1c" stroke-width="2.2"/>`
        +`<ellipse cx="${cx}" cy="${f(yt)}" rx="${w/2}" ry="${f(ry)}" fill="#f6a378" stroke="#953f1c" stroke-width="2.2"/>`
        +`<path d="M${f(cx-kw/2)} ${f(yt)}v-5a${f(kw/2)} ${f(kr)} 0 0 0 ${f(kw)} 0v5a${f(kw/2)} ${f(kr)} 0 0 1 ${f(-kw)} 0z" fill="#e36f43" stroke="#953f1c" stroke-width="1.8"/><ellipse cx="${cx}" cy="${f(yt-5)}" rx="${f(kw/2)}" ry="${f(kr)}" fill="#f6a378" stroke="#953f1c" stroke-width="1.8"/>`}
-    else{const d=w*K,kw=Math.max(12,w*.26);
-      g+=`<rect x="${x0}" y="${f(yt)}" width="${w}" height="${t}" fill="url(#ldLidS)" stroke="#953f1c" stroke-width="2.2"/>`
-       +`<path d="${tz(x0,yt,w,d)}" fill="#f6a378" stroke="#953f1c" stroke-width="2.2" stroke-linejoin="round"/>`
-       +`<rect x="${f(cx-kw/2)}" y="${f(yt-d/2-3)}" width="${f(kw)}" height="5" rx="1.5" fill="#e36f43" stroke="#953f1c" stroke-width="1.8"/>`}
+    else{const ox=w*OX,oy=w*OY;g=shadow(cx+ox/2,yb-oy/3,w+ox);
+      g+=`<rect x="${x0}" y="${f(yt)}" width="${w}" height="${t}" fill="url(#ldLidS)" stroke="#953f1c" stroke-width="2.2" stroke-linejoin="round"/>`
+       +`<path d="M${x0+w} ${f(yt)}l${f(ox)} ${f(-oy)}v${t}l${f(-ox)} ${f(oy)}z" fill="#c25330" stroke="#953f1c" stroke-width="2.2" stroke-linejoin="round"/>`
+       +`<path d="${quad(x0,yt,w,[0,0],[1,0],[1,1],[0,1])}" fill="#f6a378" stroke="#953f1c" stroke-width="2.2" stroke-linejoin="round"/>`
+       +`<path d="${quad(x0,yt,w,[.4,.38],[.6,.38],[.6,.62],[.4,.62])}" fill="#e36f43" stroke="#953f1c" stroke-width="1.8" stroke-linejoin="round"/>`;
+      parts.push(g);mk.push([cx+ox/2,yt-oy-17,'l',i]);return w+ox}
     parts.push(g);mk.push([cx,yt-(it.s?w*K:w/2*K+5)-17,'l',i]);return w};
   let x=pad;cs.forEach((it,i)=>{x+=jar(it,x,i)+gap});const W1=x;x=pad;ls.forEach((it,i)=>{x+=lid(it,x,i)+gap});const W=Math.max(W1,x)-gap+pad;
   const table=y=>{let gr='';for(let k=0;k<4;k++){const yy=y-14+k*4.5;gr+=`<path d="M${10+k*23} ${f(yy)}h${W-60-k*31}" stroke="#b98d5b" stroke-opacity=".45" stroke-width="1.2"/>`}
