@@ -793,7 +793,7 @@ footer p{margin:0 0 6px}
 <div class="wrap">
   <header>
     <div>
-      <h1>Laskupolku <span class="opsrow" aria-hidden="true"><span class="o1"><svg viewBox="0 0 10 10"><path d="M5 2v6M2 5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="o2"><svg viewBox="0 0 10 10"><path d="M2 5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="o3"><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="1.2" fill="currentColor"/></svg></span><span class="o4"><svg viewBox="0 0 10 10"><circle cx="5" cy="3" r="1.1" fill="currentColor"/><circle cx="5" cy="7" r="1.1" fill="currentColor"/></svg></span></span><span class="ver" id="appVer" title="Versio">v2.40</span></h1>
+      <h1>Laskupolku <span class="opsrow" aria-hidden="true"><span class="o1"><svg viewBox="0 0 10 10"><path d="M5 2v6M2 5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="o2"><svg viewBox="0 0 10 10"><path d="M2 5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="o3"><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="1.2" fill="currentColor"/></svg></span><span class="o4"><svg viewBox="0 0 10 10"><circle cx="5" cy="3" r="1.1" fill="currentColor"/><circle cx="5" cy="7" r="1.1" fill="currentColor"/></svg></span></span><span class="ver" id="appVer" title="Versio">v2.41</span></h1>
       <p class="sub">Matematiikkaa monipuolisesti ala‑asteikäisille</p>
     </div>
     <div class="hright">
@@ -5191,34 +5191,34 @@ function ldSVG(cs,ls){const K=.34,pad=14,gap=18,f=n=>+n.toFixed(1),parts=[],mk=[
 const tz=(x,y,w,d,ins=0)=>{const s=w*.08;return `M${f(x+ins)} ${f(y)}H${f(x+w-ins)}L${f(x+w-s-ins*.8)} ${f(y-d)}H${f(x+s+ins*.8)}Z`};
   const OX=.36,OY=.26,pp=(x0,yt,w,u,v)=>`${f(x0+u*w+v*w*OX)} ${f(yt-v*w*OY)}`,quad=(x0,yt,w,a,b,c,d)=>`M${pp(x0,yt,w,...a)}L${pp(x0,yt,w,...b)}L${pp(x0,yt,w,...c)}L${pp(x0,yt,w,...d)}Z`;
   const ow=it=>LDW[it.z]+(it.s?0:0),cH=it=>Math.round(LDW[it.z]*it.h);
-  const top1=Math.max(...cs.map(it=>cH(it)+LDW[it.z]*K))+34,B1=30+top1,B2=B1+56+28+Math.max(...ls.map(it=>(LDW[it.z]+4)*K+16)),H=B2+34;
+  const top1=Math.max(...cs.map(it=>cH(it)+LDW[it.z]*K))+34,B1=12+top1,B2=B1+44+24+Math.max(...ls.map(it=>(LDW[it.z]+4)*K+16)),H=B2+34;
   const shadow=(cx,y,w)=>`<ellipse cx="${f(cx)}" cy="${f(y)}" rx="${f(w/2+6)}" ry="${f(Math.min(7,Math.max(4,w*K/3)))}" fill="#5a4026" opacity=".2"/>`;
   const jar=(it,x0,i)=>{const w=LDW[it.z],h=cH(it),cx=x0+w/2,yb=it.s?B1-6:B1-3-w/2*K,yt=yb-h;let g=shadow(cx,yb,w);
     if(it.s===0){const ry=w/2*K,irx=w/2-4,iry=irx*K;
-      g+=`<path d="M${x0} ${f(yt)}V${f(yb)}A${w/2} ${f(ry)} 0 0 0 ${x0+w} ${f(yb)}V${f(yt)}Z" fill="url(#ldCyl)" stroke="#2f6286" stroke-width="2.2"/>`
-       +`<ellipse cx="${cx}" cy="${f(yt)}" rx="${w/2}" ry="${f(ry)}" fill="#e9f5fc" stroke="#2f6286" stroke-width="2.2"/>`
+      g+=`<path d="M${x0} ${f(yt)}V${f(yb)}A${w/2} ${f(ry)} 0 0 0 ${x0+w} ${f(yb)}V${f(yt)}Z" fill="url(#ldCyl)" stroke="#5b636b" stroke-width="2.2"/>`
+       +`<ellipse cx="${cx}" cy="${f(yt)}" rx="${w/2}" ry="${f(ry)}" fill="url(#ldTopS)" stroke="#5b636b" stroke-width="2.2"/>`
        +`<ellipse cx="${cx}" cy="${f(yt)}" rx="${irx}" ry="${f(iry)}" fill="url(#ldIn)"/>`
-       +`<path d="M${cx-irx} ${f(yt)}A${irx} ${f(iry)} 0 0 1 ${cx+irx} ${f(yt)}" fill="none" stroke="#1f4e6e" stroke-opacity=".45" stroke-width="2.5"/>`
+       +`<path d="M${cx-irx} ${f(yt)}A${irx} ${f(iry)} 0 0 1 ${cx+irx} ${f(yt)}" fill="none" stroke="#22292f" stroke-opacity=".45" stroke-width="2.5"/>`
        +`<path d="M${f(x0+w*.2)} ${f(yt+ry+4)}V${f(yb-4)}" stroke="#fff" stroke-opacity=".7" stroke-width="${f(w*.07)}" stroke-linecap="round"/>`}
     else{const ox=w*OX,oy=w*OY,e=5/w;g=shadow(cx+ox/2,yb-oy/3,w+ox);
-      g+=`<rect x="${x0}" y="${f(yt)}" width="${w}" height="${h}" fill="url(#ldBox)" stroke="#2f6286" stroke-width="2.2" stroke-linejoin="round"/>`
-       +`<path d="M${x0+w} ${f(yt)}l${f(ox)} ${f(-oy)}v${h}l${f(-ox)} ${f(oy)}z" fill="#a9cfe6" stroke="#2f6286" stroke-width="2.2" stroke-linejoin="round"/>`
-       +`<path d="${quad(x0,yt,w,[0,0],[1,0],[1,1],[0,1])}" fill="#e9f5fc" stroke="#2f6286" stroke-width="2.2" stroke-linejoin="round"/>`
+      g+=`<rect x="${x0}" y="${f(yt)}" width="${w}" height="${h}" fill="url(#ldBox)" stroke="#5b636b" stroke-width="2.2" stroke-linejoin="round"/>`
+       +`<path d="M${x0+w} ${f(yt)}l${f(ox)} ${f(-oy)}v${h}l${f(-ox)} ${f(oy)}z" fill="#a3abb2" stroke="#5b636b" stroke-width="2.2" stroke-linejoin="round"/>`
+       +`<path d="${quad(x0,yt,w,[0,0],[1,0],[1,1],[0,1])}" fill="url(#ldTopS)" stroke="#5b636b" stroke-width="2.2" stroke-linejoin="round"/>`
        +`<path d="${quad(x0,yt,w,[e,.16],[1-e,.16],[1-e,.84],[e,.84])}" fill="url(#ldIn)"/>`
-       +`<path d="M${pp(x0,yt,w,e,.16)}L${pp(x0,yt,w,e,.84)}L${pp(x0,yt,w,1-e,.84)}" fill="none" stroke="#1f4e6e" stroke-opacity=".45" stroke-width="2.5" stroke-linejoin="round"/>`
+       +`<path d="M${pp(x0,yt,w,e,.16)}L${pp(x0,yt,w,e,.84)}L${pp(x0,yt,w,1-e,.84)}" fill="none" stroke="#22292f" stroke-opacity=".45" stroke-width="2.5" stroke-linejoin="round"/>`
        +`<path d="M${f(x0+w*.18)} ${f(yt+5)}V${f(yb-5)}" stroke="#fff" stroke-opacity=".7" stroke-width="${f(w*.07)}" stroke-linecap="round"/>`;
       parts.push(g);mk.push([cx+ox/2,yt-oy-17,'c',i]);return w+ox}
     parts.push(g);mk.push([cx,yt-(it.s?w*K:w/2*K)-17,'c',i]);return w};
   const lid=(it,x0,i)=>{const w=LDW[it.z]+4,t=8,cx=x0+w/2,yb=it.s?B2-6:B2-3-w/2*K,yt=yb-t;let g=shadow(cx,yb,w);
     if(it.s===0){const ry=w/2*K,kw=Math.max(10,w*.22),kr=kw/2*K;
-      g+=`<path d="M${x0} ${f(yt)}V${f(yb)}A${w/2} ${f(ry)} 0 0 0 ${x0+w} ${f(yb)}V${f(yt)}Z" fill="url(#ldLidS)" stroke="#953f1c" stroke-width="2.2"/>`
-       +`<ellipse cx="${cx}" cy="${f(yt)}" rx="${w/2}" ry="${f(ry)}" fill="#f6a378" stroke="#953f1c" stroke-width="2.2"/>`
-       +`<path d="M${f(cx-kw/2)} ${f(yt)}v-5a${f(kw/2)} ${f(kr)} 0 0 0 ${f(kw)} 0v5a${f(kw/2)} ${f(kr)} 0 0 1 ${f(-kw)} 0z" fill="#e36f43" stroke="#953f1c" stroke-width="1.8"/><ellipse cx="${cx}" cy="${f(yt-5)}" rx="${f(kw/2)}" ry="${f(kr)}" fill="#f6a378" stroke="#953f1c" stroke-width="1.8"/>`}
+      g+=`<path d="M${x0} ${f(yt)}V${f(yb)}A${w/2} ${f(ry)} 0 0 0 ${x0+w} ${f(yb)}V${f(yt)}Z" fill="url(#ldLidS)" stroke="#5b636b" stroke-width="2.2"/>`
+       +`<ellipse cx="${cx}" cy="${f(yt)}" rx="${w/2}" ry="${f(ry)}" fill="url(#ldTopS)" stroke="#5b636b" stroke-width="2.2"/>`
+       +`<path d="M${f(cx-kw/2)} ${f(yt)}v-5a${f(kw/2)} ${f(kr)} 0 0 0 ${f(kw)} 0v5a${f(kw/2)} ${f(kr)} 0 0 1 ${f(-kw)} 0z" fill="#b4bbc1" stroke="#5b636b" stroke-width="1.8"/><ellipse cx="${cx}" cy="${f(yt-5)}" rx="${f(kw/2)}" ry="${f(kr)}" fill="url(#ldTopS)" stroke="#5b636b" stroke-width="1.8"/>`}
     else{const ox=w*OX,oy=w*OY;g=shadow(cx+ox/2,yb-oy/3,w+ox);
-      g+=`<rect x="${x0}" y="${f(yt)}" width="${w}" height="${t}" fill="url(#ldLidS)" stroke="#953f1c" stroke-width="2.2" stroke-linejoin="round"/>`
-       +`<path d="M${x0+w} ${f(yt)}l${f(ox)} ${f(-oy)}v${t}l${f(-ox)} ${f(oy)}z" fill="#c25330" stroke="#953f1c" stroke-width="2.2" stroke-linejoin="round"/>`
-       +`<path d="${quad(x0,yt,w,[0,0],[1,0],[1,1],[0,1])}" fill="#f6a378" stroke="#953f1c" stroke-width="2.2" stroke-linejoin="round"/>`
-       +`<path d="${quad(x0,yt,w,[.4,.38],[.6,.38],[.6,.62],[.4,.62])}" fill="#e36f43" stroke="#953f1c" stroke-width="1.8" stroke-linejoin="round"/>`;
+      g+=`<rect x="${x0}" y="${f(yt)}" width="${w}" height="${t}" fill="url(#ldLidS)" stroke="#5b636b" stroke-width="2.2" stroke-linejoin="round"/>`
+       +`<path d="M${x0+w} ${f(yt)}l${f(ox)} ${f(-oy)}v${t}l${f(-ox)} ${f(oy)}z" fill="#a3abb2" stroke="#5b636b" stroke-width="2.2" stroke-linejoin="round"/>`
+       +`<path d="${quad(x0,yt,w,[0,0],[1,0],[1,1],[0,1])}" fill="url(#ldTopS)" stroke="#5b636b" stroke-width="2.2" stroke-linejoin="round"/>`
+       +`<path d="${quad(x0,yt,w,[.4,.38],[.6,.38],[.6,.62],[.4,.62])}" fill="#b4bbc1" stroke="#5b636b" stroke-width="1.8" stroke-linejoin="round"/>`;
       parts.push(g);mk.push([cx+ox/2,yt-oy-17,'l',i]);return w+ox}
     parts.push(g);mk.push([cx,yt-(it.s?w*K:w/2*K+5)-17,'l',i]);return w};
   let x=pad;cs.forEach((it,i)=>{x+=jar(it,x,i)+gap});const W1=x;x=pad;ls.forEach((it,i)=>{x+=lid(it,x,i)+gap});const W=Math.max(W1,x)-gap+pad;
@@ -5226,12 +5226,13 @@ const tz=(x,y,w,d,ins=0)=>{const s=w*.08;return `M${f(x+ins)} ${f(y)}H${f(x+w-in
     return `<rect x="4" y="${y-16}" width="${W-8}" height="20" rx="3" fill="url(#ldTop)" stroke="#8a6036" stroke-width="1.6"/>${gr}<rect x="4" y="${y+4}" width="${W-8}" height="11" rx="2" fill="#a97a47" stroke="#8a6036" stroke-width="1.6"/><path d="M6 ${y-15}h${W-12}" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/><path d="M8 ${y+15}h${W-16}" stroke="#5a4026" stroke-opacity=".25" stroke-width="3"/>${[18,W-34].map(lx=>`<path d="M${lx} ${y+15}h16v14h-16z" fill="#93683b" stroke="#8a6036" stroke-width="1.6"/><path d="M${lx+3} ${y+16}v12" stroke="#5a4026" stroke-opacity=".25" stroke-width="2"/>`).join('')}`};
   const M=mk.map(([cx,cy,k,i])=>`<g class="lmk ${k}" data-k="${k}${i}" transform="translate(${f(cx)} ${f(cy)})"><circle r="11"/><path class="ok" d="M-5 0l3.5 4 6.5-8"/><path class="no" d="M-4.5-4.5l9 9M4.5-4.5l-9 9"/></g>`).join('');
   const lab=(y,t)=>`<text x="${pad}" y="${y}" class="ldlab">${t}</text>`;
-  const defs=`<defs><linearGradient id="ldCyl"><stop offset="0" stop-color="#b9daee"/><stop offset=".3" stop-color="#e3f2fb"/><stop offset=".75" stop-color="#c3e0f1"/><stop offset="1" stop-color="#97c2de"/></linearGradient>
-<linearGradient id="ldBox" x2="1"><stop offset="0" stop-color="#d3e9f6"/><stop offset=".8" stop-color="#c6e2f3"/><stop offset="1" stop-color="#a3cbe4"/></linearGradient>
-<linearGradient id="ldIn" x2="0" y2="1"><stop offset="0" stop-color="#3f7398"/><stop offset=".55" stop-color="#7eaccc"/><stop offset="1" stop-color="#b3d4ea"/></linearGradient>
-<linearGradient id="ldLidS"><stop offset="0" stop-color="#d9643a"/><stop offset=".35" stop-color="#ef8a5e"/><stop offset="1" stop-color="#c9572f"/></linearGradient>
+  const defs=`<defs><linearGradient id="ldCyl"><stop offset="0" stop-color="#9aa2a9"/><stop offset=".22" stop-color="#d7dbdf"/><stop offset=".38" stop-color="#f3f5f6"/><stop offset=".55" stop-color="#c3c9ce"/><stop offset=".8" stop-color="#dfe3e6"/><stop offset="1" stop-color="#8d959d"/></linearGradient>
+<linearGradient id="ldBox" x2="1" y2=".25"><stop offset="0" stop-color="#cfd4d8"/><stop offset=".35" stop-color="#e8ebed"/><stop offset=".6" stop-color="#c8cdd2"/><stop offset="1" stop-color="#b3bac0"/></linearGradient>
+<linearGradient id="ldTopS" x2="1" y2=".6"><stop offset="0" stop-color="#e4e7ea"/><stop offset=".2" stop-color="#d3d8dc"/><stop offset=".42" stop-color="#eef0f2"/><stop offset=".63" stop-color="#d6dadd"/><stop offset=".82" stop-color="#e9ecee"/><stop offset="1" stop-color="#cdd2d6"/></linearGradient>
+<linearGradient id="ldIn" x2="0" y2="1"><stop offset="0" stop-color="#3c434a"/><stop offset=".55" stop-color="#7d868e"/><stop offset="1" stop-color="#b8bfc5"/></linearGradient>
+<linearGradient id="ldLidS"><stop offset="0" stop-color="#8d959d"/><stop offset=".3" stop-color="#e1e5e8"/><stop offset=".6" stop-color="#b9c0c6"/><stop offset="1" stop-color="#8a929a"/></linearGradient>
 <linearGradient id="ldTop" x2="0" y2="1"><stop offset="0" stop-color="#e8cfa3"/><stop offset="1" stop-color="#d4b27f"/></linearGradient></defs>`;
-  return `<svg class="lidsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${E('Astiat ja kannet',SVT('Containers and lids',"Burkar och lock"))}">${defs}${lab(18,E('Astiat',SVT('Containers',"Burkar")))}${table(B1)}${lab(B1+50,E('Kannet',SVT('Lids',"Lock")))}${table(B2)}${parts.join('')}${M}</svg>`}
+  return `<svg class="lidsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${E('Astiat ja kannet',SVT('Containers and lids',"Burkar och lock"))}">${defs}${table(B1)}${table(B2)}${parts.join('')}${M}</svg>`}
 function ldGen(g){return L=>{let nC,nL;
   const TY=[];for(let s=0;s<2;s++)for(let z=0;z<3;z++)TY.push({s,z});const key=t=>t.s*3+t.z;
   const kinds=L===1?['ALL_C','SOME_C']:L===2?['ALL_C','SOME_C','NONE_C','ALL_L','SOME_L','NONE_L']:['ALL_C','SOME_C','NONE_C','ALL_L','SOME_L','NONE_L','NALL_C','NALL_L'];
@@ -5273,7 +5274,7 @@ function ldGen(g){return L=>{let nC,nL;
   return{kind:'choice',yn:1,choices:[['1',E('Totta',SVT('True',"Sant"))],['0',E('Ei totta',SVT('Not true',"Inte sant"))]],ans:want?'1':'0',answerText:'',
     visual:`<div class="ldwrap">${svg}</div>`,
     text:`<span class="bg" style="font:800 1.2rem var(--display)">${stmt}</span>`,ttsSay:stmt,
-    hint:`<p>${E('Kansi sopii astiaan, kun ne ovat samanmuotoiset ja samankokoiset. Väri ja astian korkeus eivät haittaa.',SVT('A lid fits a container when they have the same shape and the same size. Colour and height do not matter.',"Ett lock passar på en burk när de har samma form och samma storlek. Färg och höjd spelar ingen roll."))}</p><p>${isL?E('Tämä väite kertoo kansista: katso jokaista kantta ja etsi sille astia.',SVT('This statement is about the lids: look at each lid and find a container for it.',"Det här påståendet handlar om locken: titta på varje lock och leta efter en burk.")):E('Tämä väite kertoo astioista: katso jokaista astiaa ja etsi sille kansi.',SVT('This statement is about the containers: look at each container and find a lid for it.',"Det här påståendet handlar om burkarna: titta på varje burk och leta efter ett lock."))}</p><p>${HQ}</p>`,
+    hint:`<p>${E('Kansi sopii astiaan, kun ne ovat samanmuotoiset ja samankokoiset. Astian korkeudella ei ole merkitystä.',SVT('A lid fits a container when they have the same shape and the same size. The height of the container does not matter.',"Ett lock passar på en burk när de har samma form och samma storlek. Burkens höjd spelar ingen roll."))}</p><p>${isL?E('Tämä väite kertoo kansista: katso jokaista kantta ja etsi sille astia.',SVT('This statement is about the lids: look at each lid and find a container for it.',"Det här påståendet handlar om locken: titta på varje lock och leta efter en burk.")):E('Tämä väite kertoo astioista: katso jokaista astiaa ja etsi sille kansi.',SVT('This statement is about the containers: look at each container and find a lid for it.',"Det här påståendet handlar om burkarna: titta på varje burk och leta efter ett lock."))}</p><p>${HQ}</p>`,
     onOk:marks,onFail:marks,explain:`<p><b>${why}</b></p><p>${isL?E('Kuvassa ✓ = kannelle löytyy astia, ✕ = ei löydy.',SVT('In the picture ✓ = the lid fits a container, ✕ = it does not.',"I bilden ✓ = locket passar på en burk, ✕ = det gör det inte.")):E('Kuvassa ✓ = astialle löytyy kansi, ✕ = ei löydy.',SVT('In the picture ✓ = the container has a lid that fits, ✕ = it does not.',"I bilden ✓ = burken har ett lock som passar, ✕ = den har inget."))}</p>`,showOk:1}}}
 
 /* ---------- tila ---------- */
